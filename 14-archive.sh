@@ -38,9 +38,9 @@ if [ -z "$files_to_archive" ]; then
 fi
 
 timestamp=$(date +%Y-%m-%d-%H-%M-%S)
-file_name="$dest_dir/log.$timestamp.tar.gz"
+file_name="$dest_dir/logs.$timestamp.tar.gz"
 
-tar -czf "$file_name" "$files_to_archive" 
+tar -czf $file_name $files_to_archive 
 
 if [ $? -ne 0 ]; then
     echo "Log archival is failed"
