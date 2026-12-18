@@ -27,6 +27,13 @@ fi
 echo "Scanning files older than $days in $source_dir"
 files_to_delete="$(find $source_dir -name "*.log" -type f -mtime +$days)"
 
+if [ -z "$files_to_delete" ]; then
+    echo "Log files older than $days are not found"
+	exit 0
+fi
+
+
+
 
 while IFS= read -r line
 do
